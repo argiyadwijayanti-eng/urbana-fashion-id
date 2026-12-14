@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruang Gaya | URBANA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <style>
+    /* CSS khusus halaman ini */
+    .panggung {
+      background: var(--krem-tua);
+      border-radius: 140px 140px 16px 16px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    #siluet {
+      width: 100%;
+      max-width: 220px;
+    }
+
+    #garisTubuh {
+      fill: var(--terakota);
+      transition: d .3s;
+    }
+
+    .form-range {
+      accent-color: var(--terakota);
+    }
+
+    .etalase {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+      height: 100%;
+    }
+
+    .etalase img {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 120px 120px 12px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-urbana">
+      <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <svg width="26" height="32" viewBox="0 0 40 50" aria-hidden="true">
+            <path d="M4,48 V18 A16,16 0 0 1 36,18 V48 Z" fill="#B9532F"/>
+            <path d="M20,24 V21 C20,18 24,17 24,13 C24,9 18,9 18,13 M20,24 L9,33 H31 Z" fill="none" stroke="#F7EBDD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          URBANA
+        </a>
+
+        <form action="katalog.html" class="d-flex gap-1 mx-auto order-2 flex-grow-1 cari-nav" role="search">
+          <input type="search" name="cari" class="form-control form-control-sm" placeholder="Cari baju" aria-label="Cari baju">
+          <button type="submit" class="btn btn-urbana btn-sm">Cari</button>
+        </form>
+
+        <button class="navbar-toggler order-3" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse order-4" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" href="bentuk-badan.html">Cek Bentuk Badan</a></li>
+            <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+            <li class="nav-item"><a class="nav-link" href="favorit.html">Favorit <span class="badge bg-danger" id="badgeFavorit">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="keranjang.html">Keranjang <span class="badge bg-warning text-dark" id="badgeKeranjang">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="riwayat.html">Pesanan Saya</a></li>
+            <li class="nav-item"><a class="nav-link" href="akun.html">Akun</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <nav class="alur" aria-label="Langkah belanja">
+    <a href="bentuk-badan.html" class="kini"><b>1</b> Cek bentuk badan</a>
+    <a href="katalog.html"><b>2</b> Pilih produk</a>
+    <a href="keranjang.html"><b>3</b> Keranjang</a>
+    <a href="checkout.html"><b>4</b> Bayar</a>
+  </nav>
+
+  <main class="container mt-4">
+
+    <a href="index.html" class="btn btn-outline-dark btn-sm mb-3">&larr; Kembali</a>
+
+    <h1 class="h2">Ruang gaya</h1>
+    <p>Geser ukuranmu, lihat siluetnya berubah, lalu lanjut memilih baju yang cocok.</p>
+
+    <!-- Cek bentuk badan -->
+    <section class="row g-4 align-items-center">
+
+      <!-- Siluet tubuh -->
+      <div class="col-md-4">
+        <div class="panggung">
+          <svg id="siluet" viewBox="0 0 200 260" role="img" aria-label="Gambar siluet tubuh">
+            <circle cx="100" cy="28" r="20" fill="#3B2418"/>
+            <path id="garisTubuh"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Form ukuran badan -->
+      <form id="formBentuk" class="col-md-4 kotak-putih">
+
+        <label for="dada" class="form-label">
+          Lingkar dada: <strong id="vDada"></strong> cm
+        </label>
+        <input type="range" class="form-range mb-3" id="dada" min="60" max="130" value="96">
+
+        <label for="pinggang" class="form-label">
+          Lingkar pinggang: <strong id="vPinggang"></strong> cm
+        </label>
+        <input type="range" class="form-range mb-3" id="pinggang" min="50" max="120" value="72">
+
+        <label for="pinggul" class="form-label">
+          Lingkar pinggul: <strong id="vPinggul"></strong> cm
+        </label>
+        <input type="range" class="form-range mb-3" id="pinggul" min="60" max="140" value="88">
+
+        <p class="text-danger small d-none" id="errorBentuk"></p>
+
+        <button type="submit" class="btn btn-urbana w-100">Lanjut pilih produk</button>
+        <button type="button" class="btn btn-link btn-sm w-100" id="btnUlang">Ulangi dari awal</button>
+
+      </form>
+
+      <!-- Hasil bentuk badan -->
+      <article class="col-md-4" aria-live="polite">
+        <h2 class="nama-bentuk" id="namaBentuk"></h2>
+        <p id="penjelasanBentuk"></p>
+        <ul id="tipsBentuk" class="small"></ul>
+        <p class="small text-muted">Bentuk badan hanya panduan, bukan aturan.</p>
+      </article>
+
+    </section>
+
+    <!-- Rekomendasi outfit -->
+    <section class="mt-5">
+      <h2 class="judul-bagian">Padu padan outfit</h2>
+
+      <div class="row g-3" id="areaPadu"></div>
+
+      <div class="kotak-putih mt-3">
+        <p class="mb-1">
+          Kecocokan dengan bentuk badanmu: <strong id="skor"></strong>
+        </p>
+
+        <div class="progress progress-skor mb-3">
+          <div class="progress-bar bar-terakota" id="barSkor"></div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span>Total outfit: <strong class="harga" id="totalPadu"></strong></span>
+          <span>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btnAcak">Acak outfit</button>
+            <button type="button" class="btn btn-urbana btn-sm" id="btnBeliPadu">Masukkan keduanya ke keranjang</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h2 class="h4">URBANA</h2>
+          <p class="mb-0">Fashion perempuan yang disesuaikan dengan bentuk badan.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">Belanja</h3>
+          <a href="bentuk-badan.html">Cek bentuk badan</a><br>
+          <a href="katalog.html">Semua produk</a><br>
+          <a href="favorit.html">Favorit</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">Pesanan</h3>
+          <a href="keranjang.html">Keranjang</a><br>
+          <a href="riwayat.html">Status pesanan</a>
+        </div>
+      </div>
+      <hr>
+      <p class="small text-center mb-0">&copy; 2026 argiyadwijayanti. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/akun.js"></script>
+  <script src="js/kartu.js"></script>
+  <script src="js/bentuk.js"></script>
+</body>
+</html>

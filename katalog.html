@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog | URBANA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-urbana">
+      <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <svg width="26" height="32" viewBox="0 0 40 50" aria-hidden="true">
+            <path d="M4,48 V18 A16,16 0 0 1 36,18 V48 Z" fill="#B9532F"/>
+            <path d="M20,24 V21 C20,18 24,17 24,13 C24,9 18,9 18,13 M20,24 L9,33 H31 Z" fill="none" stroke="#F7EBDD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          URBANA
+        </a>
+
+        <form action="katalog.html" class="d-flex gap-1 mx-auto order-2 flex-grow-1 cari-nav" role="search">
+          <input type="search" name="cari" class="form-control form-control-sm" placeholder="Cari baju" aria-label="Cari baju">
+          <button type="submit" class="btn btn-urbana btn-sm">Cari</button>
+        </form>
+
+        <button class="navbar-toggler order-3" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse order-4" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="bentuk-badan.html">Cek Bentuk Badan</a></li>
+            <li class="nav-item"><a class="nav-link active" href="katalog.html">Katalog</a></li>
+            <li class="nav-item"><a class="nav-link" href="favorit.html">Favorit <span class="badge bg-danger" id="badgeFavorit">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="keranjang.html">Keranjang <span class="badge bg-warning text-dark" id="badgeKeranjang">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="riwayat.html">Pesanan Saya</a></li>
+            <li class="nav-item"><a class="nav-link" href="akun.html">Akun</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <nav class="alur" aria-label="Langkah belanja">
+    <a href="bentuk-badan.html"><b>1</b> Cek bentuk badan</a>
+    <a href="katalog.html" class="kini"><b>2</b> Pilih produk</a>
+    <a href="keranjang.html"><b>3</b> Keranjang</a>
+    <a href="checkout.html"><b>4</b> Bayar</a>
+  </nav>
+
+  <main>
+    <section class="hero-kecil">
+      <div class="container">
+        <h1>Katalog</h1>
+        <p class="mb-0">Pilih bentuk badan, pilih jenis, lalu pilih bajumu.</p>
+      </div>
+    </section>
+
+    <section class="container mt-4">
+
+      <!-- Filter -->
+      <div class="kotak-putih mb-4">
+        <h2 class="h5">1. Bentuk badanmu</h2>
+        <div class="d-flex flex-wrap gap-2 mb-2" id="tombolBentuk"></div>
+        <p class="tips" id="infoBentuk"></p>
+        <p class="small">Belum tahu? <a href="bentuk-badan.html">Cek di sini</a>.</p>
+
+        <h2 class="h5">2. Jenis pakaian</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3" id="tombolKategori"></div>
+
+        <div class="row g-2">
+          <div class="col-md-8">
+            <input type="search" id="cari" class="form-control" placeholder="Cari nama, contoh: dress" aria-label="Cari produk">
+          </div>
+          <div class="col-md-4">
+            <select id="urutkan" class="form-select" aria-label="Urutkan">
+              <option value="awal">Urutan awal</option>
+              <option value="murah">Harga termurah</option>
+              <option value="mahal">Harga termahal</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar produk -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">3. Pilih produk <small id="jumlahHasil"></small></h2>
+        <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#modalUkuran">Panduan ukuran</button>
+      </div>
+
+      <div class="row row-cols-2 row-cols-lg-4 g-3" id="daftarProduk"></div>
+      <p class="text-center d-none mt-4" id="kosong">Produk tidak ditemukan. Coba pilih "Semua".</p>
+
+      <!-- Lengkapi gayamu -->
+      <section id="pelengkap-box">
+        <div class="d-flex justify-content-between align-items-center">
+          <h3 class="judul-pelengkap">✨ Lengkapi Gayamu</h3>
+          <button type="button" id="tutupPelengkap" aria-label="Tutup">×</button>
+        </div>
+        <p id="pelengkap-judul"></p>
+        <div id="pelengkap-list"></div>
+      </section>
+
+    </section>
+
+    <!-- Modal panduan ukuran -->
+    <div class="modal fade" id="modalUkuran" tabindex="-1" aria-label="Panduan ukuran" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5">Panduan ukuran</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body text-center">
+            <img src="img/ukuran baju.jpeg" alt="Tabel ukuran baju">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h2 class="h4">URBANA</h2>
+          <p class="mb-0">Fashion perempuan yang disesuaikan dengan bentuk badan.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">Belanja</h3>
+          <a href="bentuk-badan.html">Cek bentuk badan</a><br>
+          <a href="katalog.html">Semua produk</a><br>
+          <a href="favorit.html">Favorit</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">Pesanan</h3>
+          <a href="keranjang.html">Keranjang</a><br>
+          <a href="riwayat.html">Status pesanan</a>
+        </div>
+      </div>
+      <hr>
+      <p class="small text-center mb-0">&copy; 2026 argiyadwijayanti. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol melayang -->
+  <button type="button" id="btnKeAtas" aria-label="Kembali ke atas">↑</button>
+
+  <button type="button" id="btnKeBawah">✨ Lihat Paduan ↓</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/akun.js"></script>
+  <script src="js/kartu.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>

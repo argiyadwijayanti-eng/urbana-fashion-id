@@ -1,0 +1,878 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+
+:root {
+  --krem: #FBF6EF;
+  --krem-tua: #EDE0CF;
+  --cokelat: #33201A;
+  --terakota: #A94A2A;
+  --mustard: #E3A93F;
+  --sage: #566A2C;
+}
+
+body {
+  background: var(--krem);
+  color: var(--cokelat);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* navbar */
+.navbar-urbana {
+  background: rgba(51,32,26,.96);
+  padding: .9rem 0;
+}
+
+.navbar-brand {
+  letter-spacing: .3em;
+}
+
+.nav-link.active {
+  border-bottom: 2px solid var(--mustard);
+}
+
+/* tombol */
+.btn {
+  border-radius: 50px;
+  transition: transform .15s, background .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(.95);
+}
+
+.btn-urbana {
+  background: var(--terakota);
+  color: #fff;
+  border: 0;
+}
+
+.btn-urbana:hover {
+  background: var(--cokelat);
+  color: #fff;
+}
+
+.btn-kategori.aktif {
+  background: var(--cokelat);
+  color: var(--krem);
+}
+
+/* checkbox */
+.form-check-input:checked,
+.form-check-input:indeterminate {
+  background-color: var(--terakota);
+  border-color: var(--terakota);
+}
+
+/* banner dan hero */
+.pengumuman {
+  background: var(--terakota);
+  color: #fff;
+  text-align: center;
+  font-size: .85rem;
+  margin: 0;
+  padding: .4rem 1rem;
+}
+
+.banner {
+  background:
+    radial-gradient(circle at 8% 15%, #f6d9a4 0 110px, transparent 111px),
+    radial-gradient(circle at 48% 100%, #e5bda8 0 150px, transparent 151px),
+    var(--krem-tua);
+}
+
+.banner h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.banner .lengkung {
+  max-height: 500px;
+}
+
+.banner .row {
+  min-height: 500px;
+}
+
+.banner .carousel-control-prev,
+.banner .carousel-control-next {
+  width: 4%;
+}
+
+.hero-kecil {
+  background: var(--krem-tua);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.hero-kecil h1 {
+  animation: muncul .7s both;
+}
+
+.judul-slide {
+  font-size: clamp(1.6rem, 4vw, 3.4rem);
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+.judul-bagian {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  animation: muncul .7s both;
+}
+
+/* alur belanja */
+.alur {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 10px;
+  background: #fff;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  border-bottom: 1px solid #eee;
+}
+
+.alur::-webkit-scrollbar {
+  display: none;
+}
+
+.alur a {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: #8a7b70;
+  border-radius: 50px;
+  padding: 6px 14px 6px 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alur a b {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EDE0CF;
+  color: #33201A;
+  border-radius: 50%;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.alur a.kini {
+  background: var(--terakota);
+  color: #fff;
+}
+
+.alur a.kini b {
+  background: #fff;
+  color: var(--terakota);
+}
+
+/* kotak informasi dan kartu */
+.kartu-info,
+.kotak-putih {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.kartu-info {
+  height: 100%;
+  border-top: 3px solid var(--mustard);
+}
+
+/* kartu produk */
+.kartu-produk {
+  background: transparent;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.kartu-produk .card-body {
+  padding: .4rem .2rem;
+}
+
+.foto-produk {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--krem-tua);
+  border-radius: 160px 160px 14px 14px;
+}
+
+.foto-produk img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .5s;
+}
+
+.kartu-produk:hover .foto-produk img {
+  transform: scale(1.07);
+}
+
+.foto-produk .foto-kedua {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.kartu-produk:hover .foto-kedua {
+  opacity: 1;
+}
+
+.harga {
+  color: var(--terakota);
+  font-weight: 500;
+}
+
+.harga-coret {
+  color: #8a7b70;
+  text-decoration: line-through;
+}
+
+.rating {
+  font-size: .8rem;
+  color: #75665c;
+}
+
+.rating span {
+  color: var(--mustard);
+}
+
+.tips {
+  font-size: .85rem;
+  color: var(--sage);
+}
+
+/* label dan tombol favorit */
+.label-produk,
+.label-cocok {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: .72rem;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.label-produk {
+  top: 22px;
+  background: #fff;
+}
+
+.label-cocok {
+  bottom: 56px;
+  background: var(--sage);
+  color: #fff;
+  animation: denyut .8s .5s;
+}
+
+.btn-fav {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #887;
+}
+
+.btn-fav.aktif {
+  color: #c2255c;
+  animation: denyut .4s;
+}
+
+/* pilihan warna baju */
+.swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-right: 6px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #c9b8a6;
+}
+
+.swatch.aktif {
+  box-shadow: 0 0 0 2px var(--terakota);
+}
+
+/* flash sale */
+.flash {
+  background: linear-gradient(120deg, #A94A2A, #D2691E, #E3A93F);
+  color: #fff;
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 10px 28px rgba(169, 74, 42, .35);
+}
+
+.flash h2 {
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.flash h2::before {
+  content: "⚡ ";
+}
+
+.hitung-mundur {
+  display: flex;
+  gap: .5rem;
+}
+
+.hitung-mundur div {
+  background: var(--cokelat);
+  border-radius: 10px;
+  padding: .3rem .7rem;
+  text-align: center;
+  min-width: 58px;
+}
+
+.hitung-mundur strong {
+  display: block;
+  font-size: 1.4rem;
+}
+
+/* badge diskon di foto */
+.badge-diskon {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  background: #D62828;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 800;
+  border-radius: 50px;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, .4);
+  animation: denyut 1.6s ease-in-out infinite;
+}
+
+/* efek kartu yang sedang diskon */
+.kartu-diskon .kartu-produk {
+  transition: transform .25s;
+}
+
+.kartu-diskon .kartu-produk:hover {
+  transform: translateY(-4px);
+}
+
+/* harga produk diskon */
+.kartu-diskon .harga {
+  color: #D62828;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.kartu-diskon .harga-coret {
+  font-size: .85rem;
+  font-weight: 400;
+}
+
+/* jumlah uang yang dihemat */
+.hemat-diskon {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 10px;
+  background: #FFE9E3;
+  color: #D62828;
+  font-size: .75rem;
+  font-weight: 700;
+  border-radius: 50px;
+}
+
+/* langkah belanja */
+.langkah {
+  text-align: center;
+}
+
+.langkah .nomor {
+  width: 48px;
+  height: 60px;
+  line-height: 64px;
+  margin: 0 auto .6rem;
+  border-radius: 30px 30px 6px 6px;
+  background: var(--cokelat);
+  color: var(--krem);
+}
+
+.nama-bentuk {
+  color: var(--terakota);
+}
+
+/* keranjang dan notifikasi */
+.gambar-kecil {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 24px 24px 6px 6px;
+}
+
+#notif {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2000;
+  background: var(--sage);
+  color: #fff;
+  padding: .8rem 1.2rem;
+  border-radius: 50px;
+}
+
+#keAtas {
+  display: none;
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cokelat);
+  color: #fff;
+}
+
+.tampilan {
+  background: var(--krem-tua);
+  border-radius: 24px;
+  padding: 1.5rem .5rem;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 6%;
+}
+
+.pil {
+  display: inline-block;
+  background: #fff;
+  border-radius: 50px;
+  padding: 6px 14px;
+  margin: 0 6px 8px 0;
+  font-size: .85rem;
+  color: var(--cokelat);
+  text-decoration: none;
+}
+
+a.pil:hover {
+  background: var(--cokelat);
+  color: #fff;
+}
+
+.mini {
+  margin-bottom: 12px;
+  border-radius: 100px 100px 14px 14px;
+  aspect-ratio: 1/1.15;
+}
+
+/* bentuk foto di beranda */
+.lengkung {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 200px 200px 0 0;
+  aspect-ratio: 3/4;
+  background: #fff;
+}
+
+.lengkung img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .6s;
+}
+
+.lengkung:hover img {
+  transform: scale(1.07);
+}
+
+.lengkung span {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fff;
+  color: var(--cokelat);
+  border-radius: 50px;
+  padding: 5px 16px;
+  font-size: .9rem;
+}
+
+/* footer */
+footer {
+  background: var(--cokelat);
+  color: var(--krem);
+}
+
+footer a {
+  color: var(--mustard);
+  text-decoration: none;
+}
+
+/* animasi */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes denyut {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.gulir.siap {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .7s, transform .7s;
+}
+
+.gulir.tampil {
+  opacity: 1;
+  transform: none;
+}
+
+#daftarProduk > .col,
+#produkRekomendasi > .col,
+#produkUnggulan > .col,
+#produkDiskon > .col,
+#daftarFavorit > .col {
+  animation: muncul .5s both;
+}
+
+.col:nth-child(4n+2) {
+  animation-delay: .08s !important;
+}
+
+.col:nth-child(4n+3) {
+  animation-delay: .16s !important;
+}
+
+.col:nth-child(4n+4) {
+  animation-delay: .24s !important;
+}
+
+/* produk tambahan */
+#pelengkap-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.kartu-pelengkap {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.kartu-pelengkap img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.isi-pelengkap {
+  padding: 10px;
+}
+
+.label-pelengkap {
+  font-size: 11px;
+  color: #B9532F;
+  font-weight: 700;
+}
+
+.nama-pelengkap {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.harga-pelengkap {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.isi-pelengkap button {
+  margin-top: 8px;
+  width: 100%;
+  background: #33201A;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* mode gelap */
+[data-bs-theme="dark"] body {
+  background: #1d1512;
+  color: #f3e9df;
+}
+
+[data-bs-theme="dark"] :is(.kotak-putih, .kartu-info, .alur) {
+  background: #2c211d;
+  color: #f3e9df;
+}
+
+[data-bs-theme="dark"] :is(.banner, .hero-kecil, .tampilan) {
+  background: #33251f;
+  color: #f3e9df;
+}
+
+[data-bs-theme="dark"] .alur a {
+  color: #f3e9df;
+}
+
+[data-bs-theme="dark"] .btn-outline-dark {
+  color: #f3e9df;
+  border-color: #f3e9df;
+}
+
+[data-bs-theme="dark"] .btn-outline-dark:hover,
+[data-bs-theme="dark"] .btn-kategori.aktif {
+  background: #f3e9df;
+  color: #1d1512;
+}
+
+[data-bs-theme="dark"] .tips {
+  color: #b9cf85;
+}
+
+[data-bs-theme="dark"] .hemat-diskon {
+  background: #4a2018;
+  color: #ffb4a2;
+}
+
+/* tampilan di HP */
+@media (max-width: 576px) {
+  .foto-produk {
+    border-radius: 100px 100px 12px 12px;
+  }
+
+  .flash {
+    padding: 1rem;
+  }
+
+  .banner .row {
+    min-height: 0;
+  }
+
+  #pelengkap-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kartu-pelengkap img {
+    height: 150px;
+  }
+}
+
+/* pengaturan animasi */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .gulir.siap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== pengganti style inline ===== */
+
+/* kolom cari di navbar */
+.cari-nav {
+  max-width: 260px;
+}
+
+/* halaman login */
+.container.login-wrap {
+  max-width: 440px;
+}
+
+/* progress bar (skor bentuk badan & status pesanan) */
+.progress-skor {
+  height: 8px;
+}
+
+.progress-tipis {
+  height: 6px;
+}
+
+.bar-terakota {
+  background: var(--terakota);
+}
+
+/* kolom jumlah di jendela detail produk */
+.input-jumlah {
+  width: 90px;
+}
+
+/* bagian "Lengkapi Gayamu" (katalog) */
+#pelengkap-box {
+  display: none;
+  margin-top: 40px;
+}
+
+.judul-pelengkap {
+  font-size: 18px;
+  margin: 0;
+}
+
+#tutupPelengkap {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#pelengkap-judul {
+  font-size: 13px;
+  color: #8a7b70;
+  margin: 4px 0 16px;
+}
+
+/* tombol melayang di katalog */
+#btnKeAtas,
+#btnKeBawah {
+  position: fixed;
+  bottom: 20px;
+  z-index: 999;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+
+#btnKeAtas {
+  display: none;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 20px;
+  background: var(--cokelat);
+}
+
+#btnKeBawah {
+  left: 20px;
+  padding: 10px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  background: var(--terakota);
+}
+
+/* ===== penilaian & ulasan ===== */
+
+/* pilih bintang di jendela penilaian */
+.bintang-pilih button {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #c9b8a6;
+  transition: transform .15s;
+}
+
+.bintang-pilih button:hover {
+  transform: scale(1.15);
+}
+
+.bintang-pilih button.aktif {
+  color: var(--mustard);
+}
+
+/* satu ulasan di jendela detail produk */
+.ulasan-item {
+  padding: .5rem 0;
+  border-top: 1px solid #eee;
+}
+
+/* lencana bentuk badan di jendela detail produk */
+.badge-bentuk {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 2px 10px;
+  border-radius: 50px;
+  background: var(--krem-tua);
+  color: var(--cokelat);
+  font-size: .78rem;
+}
+
+[data-bs-theme="dark"] .badge-bentuk {
+  background: #33251f;
+  color: #f3e9df;
+}
+
+[data-bs-theme="dark"] .ulasan-item {
+  border-color: #3d2f29;
+}
+
+/* Aktivitas akun */
+.aktivitas-akun {
+  border: 1px solid #f0e5da;
+  box-shadow: 0 4px 15px rgba(51, 32, 26, .05);
+}
+
+.aktivitas-akun h2 {
+  margin-bottom: 1rem;
+  color: var(--cokelat);
+}
+
+.aktivitas-akun p {
+  padding: 8px 0;
+  border-bottom: 1px solid #f3eee8;
+  margin-bottom: 0;
+}
+
+.aktivitas-akun p:last-child {
+  border-bottom: none;
+}
+
+.aktivitas-akun a {
+  color: var(--terakota);
+  text-decoration: none;
+}
+
+.aktivitas-akun a:hover {
+  text-decoration: underline;
+}

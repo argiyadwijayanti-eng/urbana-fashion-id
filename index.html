@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URBANA | Fashion sesuai bentuk badanmu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <p class="pengumuman">Gratis ongkir mulai Rp 500.000. Pakai kode <strong>URBANA10</strong> untuk diskon 10%.</p>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-urbana">
+      <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <svg width="26" height="32" viewBox="0 0 40 50" aria-hidden="true">
+            <path d="M4,48 V18 A16,16 0 0 1 36,18 V48 Z" fill="#B9532F"/>
+            <path d="M20,24 V21 C20,18 24,17 24,13 C24,9 18,9 18,13 M20,24 L9,33 H31 Z" fill="none" stroke="#F7EBDD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          URBANA
+        </a>
+
+        <form action="katalog.html" class="d-flex gap-1 mx-auto order-2 flex-grow-1 cari-nav" role="search">
+          <input type="search" name="cari" class="form-control form-control-sm" placeholder="Cari baju" aria-label="Cari baju">
+          <button type="submit" class="btn btn-urbana btn-sm">Cari</button>
+        </form>
+
+        <button class="navbar-toggler order-3" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse order-4" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="bentuk-badan.html">Cek Bentuk Badan</a></li>
+            <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+            <li class="nav-item"><a class="nav-link" href="favorit.html">Favorit <span class="badge bg-danger" id="badgeFavorit">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="keranjang.html">Keranjang <span class="badge bg-warning text-dark" id="badgeKeranjang">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="riwayat.html">Pesanan Saya</a></li>
+            <li class="nav-item"><a class="nav-link" href="akun.html">Akun</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Banner slide -->
+    <section class="banner">
+      <div id="geser" class="carousel slide carousel-fade carousel-dark" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <div class="container">
+              <div class="row align-items-end g-3">
+                <div class="col-7 col-lg-6 align-self-center py-4">
+                  <h2 class="judul-slide">Baju yang pas untuk bentuk badanmu</h2>
+                  <p class="lead">Temukan potongan yang membuatmu lebih percaya diri.</p>
+                  <a href="katalog.html" class="btn btn-urbana btn-lg">Belanja sekarang</a>
+                  <div class="mt-4">
+                    <a class="pil" href="katalog.html?kategori=Atasan">Atasan</a>
+                    <a class="pil" href="katalog.html?kategori=Bawahan">Bawahan</a>
+                    <a class="pil" href="katalog.html?kategori=Dress">Dress</a>
+                    <a class="pil" href="katalog.html?kategori=Outerwear">Outerwear</a><br>
+                    <span class="pil"><span class="statProduk">52</span> produk</span>
+                    <span class="pil">Mulai Rp 59.000</span>
+                    <span class="pil">Bisa COD</span>
+                  </div>
+                </div>
+                <div class="col-5 col-lg-4">
+                  <div class="lengkung mt-4"><img src="img/Jumpsuit Wide Leg.jpg" alt="Jumpsuit wide leg"></div>
+                </div>
+                <div class="col-lg-2 d-none d-lg-block align-self-center">
+                  <a class="lengkung mini" href="katalog.html?kategori=Atasan"><img src="img/Blouse Kerah V Satin.jpg" alt="Rp 179rb"><span>Rp 179rb</span></a>
+                  <a class="lengkung mini" href="katalog.html?kategori=Outerwear"><img src="img/jaket denim crop.jpg" alt="Rp 239rb"><span>Rp 239rb</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="container">
+              <div class="row align-items-end g-3">
+                <div class="col-7 col-lg-6 align-self-center py-4">
+                  <h2 class="judul-slide">Dress anggun untuk setiap acara</h2>
+                  <p class="lead">Siluet yang jatuh cantik dan nyaman dipakai.</p>
+                  <a href="katalog.html?kategori=Dress" class="btn btn-urbana btn-lg">Lihat dress</a>
+                  <div class="mt-4">
+                    <a class="pil" href="katalog.html?kategori=Dress">Dress</a>
+                    <a class="pil" href="katalog.html?kategori=Hijab">Hijab</a>
+                    <a class="pil" href="katalog.html?kategori=Aksesoris">Aksesoris</a>
+                  </div>
+                </div>
+                <div class="col-5 col-lg-4">
+                  <div class="lengkung mt-4"><img src="img/Dress Fit and Flare.jpg" alt="Dress fit and flare"></div>
+                </div>
+                <div class="col-lg-2 d-none d-lg-block align-self-center">
+                  <a class="lengkung mini" href="katalog.html?kategori=Atasan"><img src="img/Blouse Kerah V Satin.jpg" alt="Rp 179rb"><span>Rp 179rb</span></a>
+                  <a class="lengkung mini" href="katalog.html?kategori=Outerwear"><img src="img/jaket denim crop.jpg" alt="Rp 239rb"><span>Rp 239rb</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="container">
+              <div class="row align-items-end g-3">
+                <div class="col-7 col-lg-6 align-self-center py-4">
+                  <h2 class="judul-slide">Belum tahu bentuk badanmu?</h2>
+                  <p class="lead">Geser ukuranmu dan dapatkan rekomendasi.</p>
+                  <a href="bentuk-badan.html" class="btn btn-urbana btn-lg">Cek sekarang</a>
+                  <div class="mt-4">
+                    <span class="pil">4 bentuk badan</span>
+                    <span class="pil">Hasil langsung muncul</span>
+                    <span class="pil">Gratis</span>
+                  </div>
+                </div>
+                <div class="col-5 col-lg-4">
+                  <div class="lengkung mt-4"><img src="img/Atasan Wrap Lilit.jpg" alt="Atasan wrap lilit"></div>
+                </div>
+                <div class="col-lg-2 d-none d-lg-block align-self-center">
+                  <a class="lengkung mini" href="katalog.html?kategori=Atasan"><img src="img/Blouse Kerah V Satin.jpg" alt="Rp 179rb"><span>Rp 179rb</span></a>
+                  <a class="lengkung mini" href="katalog.html?kategori=Outerwear"><img src="img/jaket denim crop.jpg" alt="Rp 239rb"><span>Rp 239rb</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 langkah belanja -->
+    <section class="container mt-5">
+      <h2 class="judul-bagian">Belanja dalam 4 langkah</h2>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <a class="kartu-info langkah d-block text-decoration-none text-reset" href="bentuk-badan.html">
+            <div class="nomor">1</div>
+            <h3 class="h6">Cek bentuk badan</h3>
+            <p class="small mb-0">Geser 3 ukuran, hasilnya langsung muncul.</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a class="kartu-info langkah d-block text-decoration-none text-reset" href="katalog.html">
+            <div class="nomor">2</div>
+            <h3 class="h6">Pilih produk</h3>
+            <p class="small mb-0">Lihat tanda “Cocok untukmu” di katalog.</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a class="kartu-info langkah d-block text-decoration-none text-reset" href="keranjang.html">
+            <div class="nomor">3</div>
+            <h3 class="h6">Masukkan keranjang</h3>
+            <p class="small mb-0">Atur jumlah dan pakai voucher.</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a class="kartu-info langkah d-block text-decoration-none text-reset" href="checkout.html">
+            <div class="nomor">4</div>
+            <h3 class="h6">Bayar</h3>
+            <p class="small mb-0">Transfer, e-wallet, atau COD.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori -->
+    <section class="container mt-5 gulir">
+      <h2 class="judul-bagian">Belanja per kategori</h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><a class="lengkung" href="katalog.html?kategori=Atasan"><img src="img/Kemeja Linen Santai.jpg" alt=""><span>Atasan</span></a></div>
+        <div class="col-6 col-md-3"><a class="lengkung" href="katalog.html?kategori=Bawahan"><img src="img/celana flare navy.jpg" alt=""><span>Bawahan</span></a></div>
+        <div class="col-6 col-md-3"><a class="lengkung" href="katalog.html?kategori=Dress"><img src="img/dress wrap teracotta.jpg" alt=""><span>Dress</span></a></div>
+        <div class="col-6 col-md-3"><a class="lengkung" href="katalog.html?kategori=Outerwear"><img src="img/Blazer Pinggang.jpg" alt=""><span>Outerwear</span></a></div>
+      </div>
+    </section>
+
+    <!-- Bentuk badan -->
+    <section class="container mt-5 gulir">
+      <h2 class="judul-bagian">Pilih sesuai bentuk badan</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-dark btn-lg" href="katalog.html?bentuk=Inverted Triangle">Inverted Triangle</a>
+        <a class="btn btn-outline-dark btn-lg" href="katalog.html?bentuk=Pear">Pear</a>
+        <a class="btn btn-outline-dark btn-lg" href="katalog.html?bentuk=Hourglass">Hourglass</a>
+        <a class="btn btn-outline-dark btn-lg" href="katalog.html?bentuk=Rectangle">Rectangle</a>
+      </div>
+    </section>
+
+    <!-- Produk unggulan -->
+    <section class="container mt-5 gulir">
+      <h2 class="judul-bagian">Paling diminati</h2>
+      <div class="row row-cols-2 row-cols-lg-4 g-3" id="produkUnggulan"></div>
+    </section>
+
+    <!-- Flash sale -->
+    <section class="container mt-5 gulir">
+      <div class="flash mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h2 class="h3 mb-1">Flash sale hari ini</h2>
+          <p class="mb-0">Diskon sampai 20%</p>
+        </div>
+        <div class="hitung-mundur">
+          <div><strong id="cdJam">00</strong><small>jam</small></div>
+          <div><strong id="cdMenit">00</strong><small>menit</small></div>
+          <div><strong id="cdDetik">00</strong><small>detik</small></div>
+        </div>
+      </div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3" id="produkDiskon"></div>
+    </section>
+
+    <!-- Padu padan -->
+    <section class="container mt-5 gulir">
+      <div class="tampilan row g-3 align-items-center">
+        <div class="col-6 col-md-3"><div class="lengkung"><img src="img/Blouse Ruffle.jpg" alt="Blouse ruffle mustard"></div></div>
+        <div class="col-6 col-md-3"><div class="lengkung"><img src="img/Rok Tiered Maxi sage.jpg" alt="Rok tiered maxi sage"></div></div>
+        <div class="col-md-6 px-md-4">
+          <h2 class="judul-bagian">Lengkapi tampilanmu</h2>
+          <p>Blouse ruffle mustard dan rok tiered maxi sage. Coba padukan atasan dan bawahan lain sebelum membeli.</p>
+          <a href="bentuk-badan.html" class="btn btn-urbana">Padukan sendiri</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan -->
+    <section class="container mt-5 gulir">
+      <h2 class="judul-bagian">Ulasan pembeli</h2>
+      <div class="row g-3" id="daftarTestimoni"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container mt-5 gulir">
+      <h2 class="judul-bagian">Pertanyaan umum</h2>
+      <div class="accordion" id="daftarFaq"></div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h2 class="h4">URBANA</h2>
+          <p class="mb-0">Fashion perempuan yang disesuaikan dengan bentuk badan.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">Belanja</h3>
+          <a href="bentuk-badan.html">Cek bentuk badan</a><br>
+          <a href="katalog.html">Semua produk</a><br>
+          <a href="favorit.html">Favorit</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">Pesanan</h3>
+          <a href="keranjang.html">Keranjang</a><br>
+          <a href="riwayat.html">Status pesanan</a>
+        </div>
+      </div>
+      <hr>
+      <p class="small text-center mb-0">&copy; 2026 argiyadwijayanti. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <button type="button" id="keAtas" aria-label="Kembali ke atas">&uarr;</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/akun.js"></script>
+  <script src="js/kartu.js"></script>
+  <script src="js/beranda.js"></script>
+</body>
+</html>
